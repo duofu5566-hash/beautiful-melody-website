@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const GA_MEASUREMENT_ID = "G-RSWZGCXPY1";
   const isConfigured = /^G-[A-Z0-9]+$/i.test(GA_MEASUREMENT_ID) && !GA_MEASUREMENT_ID.includes("REPLACE");
 
@@ -51,3 +51,4 @@
     { capture: true }
   );
 })();
+
