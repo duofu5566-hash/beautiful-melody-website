@@ -84,7 +84,7 @@
     const summary = cart.length
       ? cart.map((item, index) => `${index + 1}. ${item.name}${item.spec ? ` — ${item.spec}` : ''}`).join('\n')
       : 'Please send the peptide price list, MOQ, COA and product documents.';
-    const message = `Hello PepTide Pro, I would like to enquire about:\n${summary}`;
+    const message = `Hi PepTide Pro, I came from bfmedi.com. Here is my inquiry list:\n${summary}`;
     cartUi.drawer.querySelector('.bf-cart-checkout').href = `${whatsappBase}?text=${encodeURIComponent(message)}`;
   }
 
@@ -213,7 +213,7 @@
       const inquiry = String(data.get('inquiry') || '').trim();
       const message = String(data.get('comment') || '').trim();
       if (!name || !company || !inquiry || !message) return;
-      const text = `Hello PepTide Pro,\nName: ${name}\nCompany/Country: ${company}\nInquiry type: ${inquiry}\nMessage: ${message}`;
+      const text = `Hi PepTide Pro, I came from bfmedi.com (Contact Form):\nName: ${name}\nCompany/Country: ${company}\nInquiry type: ${inquiry}\nMessage: ${message}`;
       window.open(`${whatsappBase}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
   }
