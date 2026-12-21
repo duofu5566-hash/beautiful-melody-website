@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="80" viewBox="0 0 320 80" role="img" aria-labelledby="title desc">
+  <title id="title">PepTide Pro</title>
+  <desc id="desc">PepTide Pro global B2B peptide manufacturer and wholesale supplier logo.</desc>
+  <rect width="320" height="80" fill="#ffffff"/>
+  <g transform="translate(8 10)">
+    <circle cx="30" cy="30" r="28" fill="#0a1628"/>
+    <circle cx="18" cy="20" r="5" fill="#4da6ff"/>
+    <circle cx="42" cy="18" r="4" fill="#7dd3fc"/>
+    <circle cx="22" cy="42" r="4.5" fill="#38bdf8"/>
+    <circle cx="40" cy="40" r="5.5" fill="#4da6ff"/>
+    <path d="M18 20 L42 18 L40 40 L22 42 Z" fill="none" stroke="#93c5fd" stroke-width="1.6"/>
+    <path d="M18 20 L22 42" stroke="#93c5fd" stroke-width="1.6"/>
+    <path d="M42 18 L40 40" stroke="#93c5fd" stroke-width="1.6"/>
+  </g>
+  <text x="78" y="38" fill="#0f2744" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">PepTide Pro</text>
+  <text x="78" y="58" fill="#4da6ff" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.6">GLOBAL B2B PEPTIDE SUPPLY</text>
+</svg>

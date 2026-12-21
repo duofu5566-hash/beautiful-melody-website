@@ -1,4 +1,4 @@
-/* BFMEDI adapter for the locally mirrored PeptiSources public storefront template. */
+/* BFMEDI adapter for the locally mirrored PepTide Pro public storefront template. */
 html { scroll-behavior: smooth; }
 body.bf-target-replica { min-width: 320px; overflow-x: hidden; }
 body.bf-target-replica section,
@@ -68,10 +68,10 @@ body.bf-target-replica h2[id] { scroll-margin-top: 132px; }
 
 .bf-mobile-menu {
   position: fixed;
-  inset: 104px 0 auto;
+  inset: 148px 0 auto;
   z-index: 70;
   display: none;
-  max-height: calc(100vh - 104px);
+  max-height: calc(100vh - 148px);
   padding: 18px 20px 24px;
   overflow-y: auto;
   border-top: 1px solid #e5e7eb;
@@ -81,11 +81,13 @@ body.bf-target-replica h2[id] { scroll-margin-top: 132px; }
 .bf-mobile-menu.open { display: block; }
 .bf-mobile-menu nav { display: grid; }
 .bf-mobile-menu nav a {
+  display: block;
   padding: 12px 4px;
   border-bottom: 1px solid #eef2f7;
   color: #172033;
   font-size: 15px;
   text-decoration: none;
+  white-space: normal;
 }
 .bf-mobile-languages {
   display: grid;
@@ -118,11 +120,12 @@ body.bf-target-replica h2[id] { scroll-margin-top: 132px; }
   padding: 24px;
   flex-direction: column;
   background: #fff;
-  box-shadow: -18px 0 45px rgba(2,8,23,.2);
+  box-shadow: none;
   transform: translateX(105%);
   transition: transform .25s ease;
+  visibility: hidden;
 }
-.bf-cart-drawer.open { transform: translateX(0); }
+.bf-cart-drawer.open { transform: translateX(0); visibility: visible; box-shadow: -18px 0 45px rgba(2,8,23,.2); }
 .bf-cart-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .bf-cart-head h2 { color: #111827; font-size: 22px; font-weight: 700; }
 .bf-cart-close {
