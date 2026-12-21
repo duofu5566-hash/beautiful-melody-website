@@ -30,7 +30,7 @@
       <div class="bf-cart-items"></div>
       <div class="bf-cart-actions">
         <a class="bf-cart-checkout" target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
-        <p class="bf-cart-note">This cart prepares an enquiry only. No payment or personal data is sent to PeptiSources.</p>
+        <p class="bf-cart-note">This cart prepares an enquiry only. No payment or personal data is sent to PepTide Pro.</p>
       </div>`;
     document.body.append(backdrop, drawer);
     backdrop.addEventListener('click', closeCart);
@@ -155,12 +155,12 @@
   }
 
   const mobileToggle = document.getElementById('bf-mobile-toggle');
-  const desktopNav = document.querySelector('header nav');
+  const desktopNav = document.querySelector('header nav.hidden') || document.querySelector('header nav:not(.bf-language-fallback)');
   if (mobileToggle && desktopNav) {
     const mobileMenu = document.createElement('div');
     mobileMenu.className = 'bf-mobile-menu';
     const nav = document.createElement('nav');
-    nav.innerHTML = desktopNav.innerHTML;
+    nav.innerHTML = Array.from(desktopNav.querySelectorAll('a')).map(link => link.outerHTML).join('');
     const languages = document.createElement('div');
     languages.className = 'bf-mobile-languages';
     languages.innerHTML = Array.from(document.querySelectorAll('.bf-language-list a')).map(link => link.outerHTML).join('');
@@ -181,6 +181,7 @@
     const cards = productCards().slice(0, 20).map(productFromCard);
     const heroImage = hero.querySelector('.hidden.md\\:block img');
     const heroName = hero.querySelector('.hidden.md\\:block a.line-clamp-1');
+    const heroLink = heroName;
     const heroMeta = hero.querySelector('.hidden.md\\:block p.text-xs');
     const previous = hero.querySelector('button[aria-label="Previous product"]');
     const next = hero.querySelector('button[aria-label="Next product"]');
@@ -191,10 +192,30 @@
       heroImage.src = item.image;
       heroImage.alt = item.name;
       if (heroName) heroName.textContent = item.name;
+      if (heroLink) {
+        const card = productCards()[slide];
+        const href = card && card.querySelector('a') && card.querySelector('a').getAttribute('href');
+        if (href) heroLink.setAttribute('href', href);
+      }
       if (heroMeta) heroMeta.textContent = `${item.spec}${item.price ? ` · ${item.price}` : ''}`;
     };
     if (previous) previous.addEventListener('click', () => { slide = (slide - 1 + cards.length) % cards.length; paint(); });
     if (next) next.addEventListener('click', () => { slide = (slide + 1) % cards.length; paint(); });
+  }
+
+  const contactForm = document.getElementById('bf-contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const data = new FormData(contactForm);
+      const name = String(data.get('name') || '').trim();
+      const company = String(data.get('company') || '').trim();
+      const inquiry = String(data.get('inquiry') || '').trim();
+      const message = String(data.get('comment') || '').trim();
+      if (!name || !company || !inquiry || !message) return;
+      const text = `Hello PepTide Pro,\nName: ${name}\nCompany/Country: ${company}\nInquiry type: ${inquiry}\nMessage: ${message}`;
+      window.open(`${whatsappBase}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    });
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
