@@ -11,7 +11,17 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import quote
 
+from whatsapp_source import (
+    CART_INTRO,
+    rewrite_full_replica_js,
+    rewrite_public_html,
+    wa_href,
+    with_source_intro,
+)
+
 ROOT = Path("/workspace/public")
+if not ROOT.exists():
+    ROOT = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://bfmedi.com"
 WA = "https://wa.me/85254912867"
 WA_DISPLAY = "+852 5491 2867"
@@ -116,7 +126,7 @@ def slugify(name: str) -> str:
 
 
 def wa_link(message: str) -> str:
-    return f"{WA}?text={quote(message)}"
+    return wa_href(with_source_intro(message))
 
 
 def apply_name_fixes(name: str) -> str:
@@ -550,7 +560,7 @@ def write_privacy_and_404() -> None:
     <h2>Cookies and logs</h2>
     <p>Standard hosting and analytics cookies or similar technologies may be used to operate the site and measure traffic. We do not sell personal information.</p>
     <h2>Contact</h2>
-    <p>Privacy questions can be sent on WhatsApp at <a href="{WA}">{WA_DISPLAY}</a>.</p>
+    <p>Privacy questions can be sent on WhatsApp at <a href="{wa_link("Hello PepTide Pro, I have a privacy question about bfmedi.com.")}">{WA_DISPLAY}</a>.</p>
   </div>
 </section>
 """
@@ -577,7 +587,7 @@ def write_privacy_and_404() -> None:
   <div class="seo-cta">
     <a class="seo-btn primary" href="/">Homepage</a>
     <a class="seo-btn secondary" href="/peptides/">Peptide catalog</a>
-    <a class="seo-btn secondary" href="{WA}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a>
+    <a class="seo-btn secondary" href="{wa_link("Hello PepTide Pro, I need help finding the right page.")}" target="_blank" rel="noopener">WhatsApp {WA_DISPLAY}</a>
   </div>
 </section>
 """,
@@ -855,7 +865,7 @@ def patch_contact(html_text: str) -> str:
     )
     html_text = html_text.replace(
         '<a href="mailto:COA and MOQ on request" class="text-base text-[rgb(26,92,226)] hover:underline">COA and MOQ on request</a>',
-        f'<a href="{WA}" class="text-base text-[rgb(26,92,226)] hover:underline">WhatsApp {WA_DISPLAY}</a>',
+        f'<a href="{wa_link("Hello PepTide Pro, please send price, MOQ, COA and product documents.")}" class="text-base text-[rgb(26,92,226)] hover:underline">WhatsApp {WA_DISPLAY}</a>',
     )
     return html_text
 
@@ -988,6 +998,11 @@ def patch_js_css() -> None:
     js = js_path.read_text(encoding="utf-8")
     js = js.replace("PeptiSources", BRAND)
     js = js.replace("Peptisource", BRAND)
+    js = js.replace(
+        "const message = `Hello PepTide Pro, I would like to enquire about:\\n${summary}`;",
+        f"const message = `{CART_INTRO}\\n${{summary}}`;",
+    )
+    js = rewrite_full_replica_js(js)
     if "bf-contact-form" not in js:
         js = js.replace(
             "  document.querySelectorAll('a[href^=\"#\"]').forEach(link => {",
@@ -1001,7 +1016,7 @@ def patch_js_css() -> None:
       const inquiry = String(data.get('inquiry') || '').trim();
       const message = String(data.get('comment') || '').trim();
       if (!name || !company || !inquiry || !message) return;
-      const text = `Hello PepTide Pro,\\nName: ${name}\\nCompany/Country: ${company}\\nInquiry type: ${inquiry}\\nMessage: ${message}`;
+      const text = `Hi PepTide Pro, I came from bfmedi.com (Contact Form):\\nName: ${name}\\nCompany/Country: ${company}\\nInquiry type: ${inquiry}\\nMessage: ${message}`;
       window.open(`${whatsappBase}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
     });
   }
@@ -1027,7 +1042,11 @@ def main() -> None:
         patch_language_page(ROOT / lang / "index.html")
     write_sitemap(catalog)
     patch_js_css()
-    Path("/workspace/wrangler.toml").write_text(
+    rewrite_public_html(ROOT)
+    wrangler_path = Path("/workspace/wrangler.toml")
+    if not wrangler_path.parent.exists():
+        wrangler_path = Path(__file__).resolve().parents[1] / "wrangler.toml"
+    wrangler_path.write_text(
         'name = "beautiful-melody-site"\n'
         'compatibility_date = "2026-06-02"\n'
         "workers_dev = true\n\n"
